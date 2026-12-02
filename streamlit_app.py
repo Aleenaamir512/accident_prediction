@@ -67,26 +67,6 @@ st.markdown(
         font-size: 15px;
     }
 
-    .metric-card {
-        background: linear-gradient(140deg, #203E53, #263A58);
-        padding: 18px;
-        border-radius: 15px;
-        border: 1px solid #42647B;
-        min-height: 105px;
-    }
-
-    .metric-label {
-        color: #B8D0DF;
-        font-size: 12px;
-        letter-spacing: 0.5px;
-    }
-
-    .metric-value {
-        font-size: 27px;
-        font-weight: 800;
-        margin-top: 7px;
-    }
-
     .low-result, .medium-result, .high-result {
         padding: 25px;
         border-radius: 18px;
@@ -337,8 +317,7 @@ st.markdown(
     <div class="hero">
         <div class="hero-title">🚦 Karachi Traffic Risk Intelligence</div>
         <div class="hero-subtitle">
-            Machine Learning-Based Traffic Accident Risk Prediction
-            and Area Comparison System
+            Machine Learning-Based Traffic Accident Risk Prediction System for Karachi, Pakistan.
         </div>
     </div>
     """,
@@ -347,32 +326,10 @@ st.markdown(
 
 
 # ============================================================
-# 7. DASHBOARD PERFORMANCE CARDS
+# 7. PERFORMANCE METRICS
 # ============================================================
-
-st.markdown("### 📊 Model Performance Overview")
-
-metric_columns = st.columns(4)
-metric_cards = [
-    ("MODEL ACCURACY", "68.67%", "#48DCCB"),
-    ("MACRO F1 SCORE", "63.87%", "#B69AFF"),
-    ("MACRO RECALL", "69.44%", "#FF9C82"),
-    ("MODEL TREES", "300", "#F5C45D")
-]
-
-for column, (label, value, colour) in zip(metric_columns, metric_cards):
-    with column:
-        st.markdown(
-            f"""
-            <div class="metric-card">
-                <div class="metric-label">{label}</div>
-                <div class="metric-value" style="color:{colour}">{value}</div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-
-st.write("")
+# Model performance details are intentionally kept at the bottom
+# in a small, unobtrusive format rather than highlighted cards.
 
 
 # ============================================================
@@ -380,19 +337,18 @@ st.write("")
 # ============================================================
 
 with st.sidebar:
-    st.markdown("## 🧠 Model Details")
-    st.success("Random Forest Classifier")
+    st.markdown("## Model: Random Forest Classifier")
 
-    st.write("**Estimators:** 300")
-    st.write("**Class weights:** Balanced")
-    st.write("**Training data:** Original dataset")
-    st.write("**Training samples:** 1,200")
-    st.write("**Testing samples:** 300")
-    st.write("**Input features:** 9")
+    #st.write("**Estimators:** 300")
+    #st.write("**Class weights:** Balanced")
+    #st.write("**Training data:** Original dataset")
+    #st.write("**Training samples:** 1,200")
+    #st.write("**Testing samples:** 300")
+    #st.write("**Input features:** 9")
 
     # Performance metrics are already shown in the main dashboard cards.
-    st.divider()
-    st.markdown("### 🎨 Risk Categories")
+    #st.divider()
+    st.markdown("### Risk Categories")
     st.markdown("🟢 **Low Risk**")
     st.markdown("🟡 **Medium Risk**")
     st.markdown("🔴 **High Risk**")
@@ -496,10 +452,10 @@ if submitted:
         selected_weighted_score = weighted_risk_score(scores)
 
         st.divider()
-        st.markdown("## 🎯 Prediction Results")
+        st.markdown("## Prediction Results")
         display_risk_result(prediction)
 
-        st.markdown("### 📋 Assessment Summary")
+        st.markdown("### Assessment Summary")
         summary_columns = st.columns(4)
         summary_columns[0].metric("Selected Area", area)
         summary_columns[1].metric("Vehicle Count", vehicle_count)
@@ -512,7 +468,7 @@ if submitted:
         )
 
         st.divider()
-        st.markdown("### 📊 Risk Category Scores")
+        st.markdown("### Risk Category Scores")
         st.caption(
             "These are model output scores, not calibrated real-world "
             "accident probabilities."
@@ -612,7 +568,7 @@ if submitted:
                     hide_index=True
                 )
 
-                st.markdown("### 📍 Karachi Area Map")
+                st.markdown("### 📍 Karachi Map")
                 st.caption(
                     "The markers show approximate area centres for the "
                     "suggested areas. They are not road routes."
@@ -665,11 +621,18 @@ if submitted:
 # ============================================================
 
 st.divider()
+
+# Compact model information at the end of the page.
+st.caption(
+    "Model information: Random Forest Classifier | "
+    "Accuracy: 69% | Precision: 73.60% | "
+    
+)
+
 st.markdown(
     """
     <div class="footer">
         🚦 Karachi Traffic Risk Intelligence<br>
-        Random Forest Machine Learning Model<br>
         Academic Research Prototype | Karachi, Pakistan
     </div>
     """,
